@@ -9,22 +9,16 @@
             "email": "jordan@langleyfoxall.co.uk"
         }
     ],
-    "repositories": [
-        {
-            "type": "git",
-            "url": "https://github.com/TilloTech/laravel-password-exposed-validation-rule.git"
-        }
-    ],
     "require": {
         "php": ">=8.2",
-        "laravel/framework": "^12.0",
+        "laravel/framework": "^11.0||^12.0",
         "jord-jd/laravel-password-exposed-validation-rule": "^6.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.14.1|^1.9.1",
         "php-coveralls/php-coveralls": "^2.0",
-        "orchestra/testbench": "^10.0",
-        "phpunit/phpunit": "^11.0"
+        "orchestra/testbench": "^9.0|^10.0",
+        "phpunit/phpunit": "^10.0|^11.0"
     },
     "autoload": {
         "psr-4": {

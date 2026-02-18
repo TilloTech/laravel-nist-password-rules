@@ -6,6 +6,7 @@ use Faker\Factory;
 use LangleyFoxall\LaravelNISTPasswordRules\Rules\BreachedPasswords;
 use LangleyFoxall\LaravelNISTPasswordRules\ServiceProvider;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class BreachedPasswordsTest extends TestCase
 {
@@ -23,21 +24,36 @@ class BreachedPasswordsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider exposedPasswordsProvider
-     */
+    #[DataProvider('exposedPasswordsProvider')]
     public function testFail($password)
     {
-        $rule = (new BreachedPasswords());
-        $this->assertFalse($rule->passes('password', $password));
+        $rule = new BreachedPasswords();
+
+        $failed = false;
+        $message = null;
+
+        $rule->validate('password', $password, function ($msg) use (&$failed, &$message) {
+            $failed = true;
+            $message = $msg;
+        });
+
+        $this->assertTrue($failed);
+        $this->assertEquals('The :attribute was found in a third party data breach, and can not be used.', $message);
     }
 
     public function testPass()
     {
         $password = $this->getPasswordUnlikelyToBeExposed();
 
-        $rule = (new BreachedPasswords());
-        $this->assertTrue($rule->passes('password', $password));
+        $rule = new BreachedPasswords();
+
+        $failed = false;
+
+        $rule->validate('password', $password, function ($msg) use (&$failed) {
+            $failed = true;
+        });
+
+        $this->assertFalse($failed);
     }
 
     private function getPasswordUnlikelyToBeExposed()
@@ -55,7 +71,17 @@ class BreachedPasswordsTest extends TestCase
 
     public function testMessage()
     {
-        $rule = (new BreachedPasswords());
-        $this->assertEquals('The :attribute was found in a third party data breach, and can not be used.', $rule->message());
+        $rule = new BreachedPasswords();
+
+        $failed = false;
+        $message = null;
+
+        $rule->validate('password', 'password', function ($msg) use (&$failed, &$message) {
+            $failed = true;
+            $message = $msg;
+        });
+
+        $this->assertTrue($failed);
+        $this->assertEquals('The :attribute was found in a third party data breach, and can not be used.', $message);
     }
 }

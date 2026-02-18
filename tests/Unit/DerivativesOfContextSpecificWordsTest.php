@@ -6,6 +6,7 @@ use Faker\Factory;
 use LangleyFoxall\LaravelNISTPasswordRules\Rules\DerivativesOfContextSpecificWords;
 use LangleyFoxall\LaravelNISTPasswordRules\ServiceProvider;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class DerivativesOfContextSpecificWordsTest extends TestCase
 {
@@ -44,18 +45,14 @@ class DerivativesOfContextSpecificWordsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider contextSpecificWordsProvider
-     */
+    #[DataProvider('contextSpecificWordsProvider')]
     public function testFail($password)
     {
         $rule = (new DerivativesOfContextSpecificWords(self::$username));
         $this->assertFalse($rule->passes('password', $password));
     }
 
-    /**
-     * @dataProvider nonContextSpecificWordsProvider
-     */
+    #[DataProvider('nonContextSpecificWordsProvider')]
     public function testPass($password)
     {
         $rule = (new DerivativesOfContextSpecificWords(self::$username));

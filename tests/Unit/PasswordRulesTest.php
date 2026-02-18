@@ -3,6 +3,7 @@
 namespace LangleyFoxall\LaravelNISTPasswordRules\Tests\Unit;
 
 use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
 use LangleyFoxall\LaravelNISTPasswordRules\PasswordRules;
 use Orchestra\Testbench\TestCase;
 
@@ -26,7 +27,9 @@ class PasswordRulesTest extends TestCase
 
         foreach ($passwordRuleSets as $passwordRules) {
             foreach ($passwordRules as $rule) {
-                $validType = is_string($rule) || (is_object($rule) && $rule instanceof Rule);
+                $validType = is_string($rule)
+                    || (is_object($rule) && ($rule instanceof Rule || $rule instanceof ValidationRule));
+
                 $this->assertTrue($validType, 'Invalid rule type.');
             }
         }

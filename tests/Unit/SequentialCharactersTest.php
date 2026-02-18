@@ -5,6 +5,7 @@ namespace LangleyFoxall\LaravelNISTPasswordRules\Tests\Unit;
 use LangleyFoxall\LaravelNISTPasswordRules\Rules\SequentialCharacters;
 use LangleyFoxall\LaravelNISTPasswordRules\ServiceProvider;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class SequentialCharactersTest extends TestCase
 {
@@ -36,18 +37,14 @@ class SequentialCharactersTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider sequentialCharactersProvider
-     */
+    #[DataProvider('sequentialCharactersProvider')]
     public function testFail($password)
     {
         $rule = (new SequentialCharacters());
         $this->assertFalse($rule->passes('password', $password));
     }
 
-    /**
-     * @dataProvider nonSequentialCharactersProvider
-     */
+    #[DataProvider('nonSequentialCharactersProvider')]
     public function testPass($password)
     {
         $rule = (new SequentialCharacters());

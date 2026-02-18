@@ -6,6 +6,7 @@ use Faker\Factory;
 use LangleyFoxall\LaravelNISTPasswordRules\Rules\ContextSpecificWords;
 use LangleyFoxall\LaravelNISTPasswordRules\ServiceProvider;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ContextSpecificWordsTest extends TestCase
 {
@@ -45,18 +46,14 @@ class ContextSpecificWordsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider contextSpecificWordsProvider
-     */
+    #[DataProvider('contextSpecificWordsProvider')]
     public function testFail($password)
     {
         $rule = (new ContextSpecificWords(self::$username));
         $this->assertFalse($rule->passes('password', $password));
     }
 
-    /**
-     * @dataProvider nonContextSpecificWordsProvider
-     */
+    #[DataProvider('nonContextSpecificWordsProvider')]
     public function testPass($password)
     {
         $rule = (new ContextSpecificWords(self::$username));

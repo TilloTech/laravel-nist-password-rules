@@ -5,6 +5,7 @@ namespace LangleyFoxall\LaravelNISTPasswordRules\Tests\Unit;
 use LangleyFoxall\LaravelNISTPasswordRules\Rules\RepetitiveCharacters;
 use LangleyFoxall\LaravelNISTPasswordRules\ServiceProvider;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class RepetitiveCharactersTest extends TestCase
 {
@@ -36,18 +37,14 @@ class RepetitiveCharactersTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider repetitiveCharactersProvider
-     */
+    #[DataProvider('repetitiveCharactersProvider')]
     public function testFail($password)
     {
         $rule = (new RepetitiveCharacters());
         $this->assertFalse($rule->passes('password', $password));
     }
 
-    /**
-     * @dataProvider nonRepetitiveCharactersProvider
-     */
+    #[DataProvider('nonRepetitiveCharactersProvider')]
     public function testPass($password)
     {
         $rule = (new RepetitiveCharacters());

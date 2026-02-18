@@ -5,6 +5,7 @@ namespace LangleyFoxall\LaravelNISTPasswordRules\Tests\Unit;
 use LangleyFoxall\LaravelNISTPasswordRules\Rules\DictionaryWords;
 use LangleyFoxall\LaravelNISTPasswordRules\ServiceProvider;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class DictionaryWordsTest extends TestCase
 {
@@ -35,18 +36,14 @@ class DictionaryWordsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider dictionaryWordsProvider
-     */
+    #[DataProvider('dictionaryWordsProvider')]
     public function testFail($password)
     {
         $rule = (new DictionaryWords());
         $this->assertFalse($rule->passes('password', $password));
     }
 
-    /**
-     * @dataProvider nonDictionaryWordsProvider
-     */
+    #[DataProvider('nonDictionaryWordsProvider')]
     public function testPass($password)
     {
         $rule = (new DictionaryWords());
